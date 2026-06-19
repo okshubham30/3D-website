@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>SHUBHAM COLD COFFEE | Artisanal Indulgence</title>
+    
+    <!-- Tailwind CSS (via CDN) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Montserrat:wght@400;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100..900&family=Playfair+Display:wght@100..900&display=swap" rel="stylesheet"/>
+    
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css"/>
+
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-primary-container": "#9b7e73",
+                    "secondary-fixed-dim": "#f9ba82",
+                    "primary": "#e1c0b3",
+                    "on-primary-fixed-variant": "#594238",
+                    "on-error": "#690005",
+                    "inverse-primary": "#72594e",
+                    "primary-fixed": "#fedbce",
+                    "on-error-container": "#ffdad6",
+                    "inverse-surface": "#e8e1df",
+                    "primary-fixed-dim": "#e1c0b3",
+                    "tertiary-container": "#221b10",
+                    "background": "#151312",
+                    "surface-container": "#221f1e",
+                    "on-surface": "#e8e1df",
+                    "error": "#ffb4ab",
+                    "on-tertiary": "#372f22",
+                    "on-secondary": "#4c2700",
+                    "surface-dim": "#151312",
+                    "on-primary-fixed": "#29170f",
+                    "surface-container-high": "#2c2928",
+                    "on-tertiary-fixed-variant": "#4f4538",
+                    "surface-container-lowest": "#100e0d",
+                    "surface-container-highest": "#373433",
+                    "surface-container-low": "#1e1b1a",
+                    "surface-bright": "#3c3837",
+                    "on-tertiary-container": "#8e8372",
+                    "tertiary-fixed": "#efe0cd",
+                    "surface": "#151312",
+                    "inverse-on-surface": "#33302f",
+                    "tertiary-fixed-dim": "#d2c4b2",
+                    "secondary": "#f9ba82",
+                    "tertiary": "#d2c4b2",
+                    "on-secondary-container": "#e6a872",
+                    "outline": "#9c8e89",
+                    "error-container": "#93000a",
+                    "primary-container": "#2a1810",
+                    "on-background": "#e8e1df",
+                    "outline-variant": "#4f4440",
+                    "on-surface-variant": "#d3c3be",
+                    "secondary-fixed": "#ffdcc1",
+                    "on-secondary-fixed": "#2e1500",
+                    "secondary-container": "#683d0f",
+                    "on-tertiary-fixed": "#221a0f",
+                    "on-secondary-fixed-variant": "#683d0f",
+                    "on-primary": "#402c23",
+                    "surface-variant": "#373433",
+                    "surface-tint": "#e1c0b3"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-lg": "32px",
+                    "section-gap": "120px",
+                    "container-max": "1280px",
+                    "margin-mobile": "20px",
+                    "stack-sm": "8px",
+                    "gutter": "24px",
+                    "stack-md": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Playfair Display"],
+                    "display-lg-mobile": ["Playfair Display"],
+                    "display-lg": ["Playfair Display"],
+                    "label-caps": ["Montserrat"],
+                    "body-lg": ["Montserrat"],
+                    "body-md": ["Montserrat"],
+                    "headline-sm": ["Playfair Display"]
+            },
+            "fontSize": {
+                    "headline-md": ["32px", {"lineHeight": "40px", "fontWeight": "600"}],
+                    "display-lg-mobile": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "display-lg": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "700"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "letterSpacing": "0.01em", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-surface selection:bg-secondary selection:text-on-secondary-fixed overflow-x-hidden">
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="loader-content">
+            <h1 class="loader-logo">SHUBHAM</h1>
+            <div class="loader-bar-bg">
+                <div id="loader-bar" class="loader-bar"></div>
+            </div>
+            <p id="loader-text" class="loader-text">Loading Assets (0%)</p>
+        </div>
+    </div>
+
+    <!-- Navigation Menu (Fixed) -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-surface/70 backdrop-blur-xl border-b border-on-surface/10 h-24 flex justify-between items-center px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+        <span class="font-headline-md text-headline-md text-primary uppercase tracking-tighter">SHUBHAM COLD COFFEE</span>
+        <div class="flex items-center gap-stack-md">
+            <button id="cart-toggle-btn" class="relative flex items-center justify-center p-2 text-primary hover:opacity-80 transition-opacity focus:outline-none" aria-label="Open shopping cart">
+                <span class="material-symbols-outlined text-headline-sm">shopping_bag</span>
+                <span id="cart-badge" class="absolute -top-1 -right-1 bg-secondary text-on-secondary text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center scale-0 transition-all duration-300">0</span>
+            </button>
+            <span class="material-symbols-outlined text-primary text-headline-sm cursor-pointer hover:opacity-80 transition-opacity">menu</span>
+        </div>
+    </nav>
+
+    <!-- INTRO SCROLL SEQUENCE CONTAINER (300vh depth) -->
+    <div id="scroll-sequence-container" class="relative w-full h-[300vh] bg-[#151312] pt-24">
+        <!-- Sticky Canvas Area -->
+        <div class="sticky-wrapper">
+            <canvas id="animation-canvas"></canvas>
+            <!-- Fade Vignette to seamlessly overlay with #151312 bg -->
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_35%,rgba(21,19,18,0.85)_85%)] pointer-events-none"></div>
+        </div>
+
+        <!-- Floating Story Cards scrolling over the sticky animation -->
+        <div class="relative z-20 h-screen flex items-center px-margin-mobile md:px-32 pointer-events-none">
+            <div class="story-card glass-card p-stack-lg rounded-[32px] max-w-md scroll-reveal pointer-events-auto">
+                <span class="badge">Artisanal</span>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">18-Hour Brew</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Sourced from single-origin Arabica estates, slow-steeped in cold water to extract only the smoothest, non-acidic flavor notes.</p>
+            </div>
+        </div>
+
+        <div class="relative z-20 h-screen flex items-center justify-end px-margin-mobile md:px-32 pointer-events-none">
+            <div class="story-card glass-card p-stack-lg rounded-[32px] max-w-md scroll-reveal text-right pointer-events-auto">
+                <span class="badge">Indulgence</span>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Silky Texture</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant">Carefully balanced with premium dairy or oat formulations for a thick, velvety finish that coats the palate elegantly.</p>
+            </div>
+        </div>
+
+        <div class="relative z-20 h-screen flex flex-col items-center justify-center text-center px-margin-mobile pointer-events-none">
+            <div class="story-card glass-card p-stack-lg rounded-[32px] max-w-lg scroll-reveal pointer-events-auto">
+                <span class="badge">Interactive</span>
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">Witness the Motion</h2>
+                <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">Explore our crafted collections below and order a bottle of cold indulgence today.</p>
+                <div class="card-actions">
+                    <a href="#collection" class="bg-secondary text-on-secondary px-stack-lg py-4 font-label-caps text-label-caps rounded-full text-xs font-bold gold-glow transition-all">Go to Shop</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN BRAND LANDING PAGE -->
+    <!-- 1. HERO SECTION -->
+    <section class="relative w-full h-screen overflow-hidden flex flex-col items-center justify-end md:justify-center px-margin-mobile pt-24 pb-stack-lg bg-background">
+        <!-- Background Layer -->
+        <div class="absolute inset-0 z-0 bg-cover bg-center opacity-40" style="background-image: url('https://lh3.googleusercontent.com/aida/AP1WRLtPWc-28SuevpUWGt_6fwSxOU_IJFU7QwyEoHV_OY_jEECQ-tk4xULpRLn9tIJhdyZ8kSe-0V_-0-gHeh5lU7NrSSbEn4BtrXIEBMFbWcY_vncbFIon_Ybk-aAVlxVNswqJz5c_PQ8kQm_pEnfOGQdDSEiqoBH_nJvU_QYlrAGP7nMApQ9CYC3QhXG1HYggXCr9uB_27DrSBj9zrxLIHh9hnnhosrrZrQgJCxmmp8F7J8qJ3OTX4TIt1Q')"></div>
+        <!-- Main Product Bottle -->
+        <div class="relative z-10 w-full max-w-[280px] md:max-w-[400px] animate-fadeInUp delay-300">
+            <img alt="Premium Cold Coffee Bottle" class="w-full h-auto drop-shadow-[0_20px_50px_rgba(0,0,0,0.8)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJdfG8stDCokhTSQZUszVyRZcAo0p7QO2D3HJr4Pr-F25KfeZsHOIby6av5biGk7B4BFYs50ecB99HqDNYVi9INUBxqC61NMiwtDl6g9a-nZyct3oc3YCbPsFOFfqpCbjdWKCrHPG5wfOVkiQqsynQePHeMpHHcqysi6Ov0WaR9QYS7rlodLX689ewIB7ucs6ll4LoznBimpz_824NrGaX1QRdcLrlawDPl-NUaFUuyus4ubqfOXNehg-2p973r-TmsooivihkM0k"/>
+        </div>
+        <!-- Content Layer -->
+        <div class="relative z-20 text-center mt-stack-lg animate-fadeInUp">
+            <h1 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-stack-sm uppercase">SHUBHAM COLD COFFEE</h1>
+            <p class="font-body-lg text-body-lg text-secondary-fixed-dim tracking-widest uppercase mb-stack-lg">Rich • Smooth • Refreshing</p>
+            <div class="flex flex-col md:flex-row items-center gap-stack-md justify-center">
+                <a href="#collection" class="w-full md:w-auto text-center bg-secondary text-on-secondary px-stack-lg py-4 font-label-caps text-label-caps rounded-full gold-glow transition-all active:scale-95">ORDER NOW</a>
+                <a href="#about" class="w-full md:w-auto text-center border-2 border-secondary/40 text-secondary px-stack-lg py-4 font-label-caps text-label-caps rounded-full transition-all hover:bg-secondary/10 active:scale-95">EXPLORE STORY</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. FEATURES SECTION (Bento Style Mobile Cards) -->
+    <section class="px-margin-mobile py-section-gap max-w-container-max mx-auto bg-background">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-stack-md">
+            <!-- Feature 1 -->
+            <div class="scroll-reveal glass-card p-stack-lg rounded-[24px] text-center transition-transform hover:scale-105">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-stack-md" style="font-variation-settings: 'FILL' 1;">coffee</span>
+                <p class="font-label-caps text-label-caps text-primary">REAL COFFEE BEANS</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="scroll-reveal glass-card p-stack-lg rounded-[24px] text-center transition-transform hover:scale-105" style="transition-delay: 100ms;">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-stack-md">ac_unit</span>
+                <p class="font-label-caps text-label-caps text-primary">EXTRA COLD</p>
+            </div>
+            <!-- Feature 3 -->
+            <div class="scroll-reveal glass-card p-stack-lg rounded-[24px] text-center transition-transform hover:scale-105" style="transition-delay: 200ms;">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-stack-md" style="font-variation-settings: 'FILL' 1;">palette</span>
+                <p class="font-label-caps text-label-caps text-primary">RICH TASTE</p>
+            </div>
+            <!-- Feature 4 -->
+            <div class="scroll-reveal glass-card p-stack-lg rounded-[24px] text-center transition-transform hover:scale-105" style="transition-delay: 300ms;">
+                <span class="material-symbols-outlined text-secondary text-4xl mb-stack-md" style="font-variation-settings: 'FILL' 1;">verified</span>
+                <p class="font-label-caps text-label-caps text-primary">PREMIUM QUALITY</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. PRODUCTS SECTION -->
+    <section id="collection" class="px-margin-mobile py-section-gap bg-surface-container-low">
+        <div class="max-w-container-max mx-auto">
+            <div class="text-center mb-section-gap scroll-reveal">
+                <h2 class="font-headline-md text-headline-md text-primary mb-stack-sm">The Curated Collection</h2>
+                <div class="w-12 h-1 bg-secondary mx-auto"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                <!-- Product Card: Classic -->
+                <div class="scroll-reveal glass-card group rounded-[32px] overflow-hidden flex flex-col">
+                    <div class="relative h-72 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAq6riTohbTVsMVYFsMlLLYT0BGebeca-IXFWtNgPzKAJ7bwnXPCKima7Z-8aUtSxoe7_Vx2k2DmunMPA5KiTPTmSWn_bkqUFJrmfxPTPmAoOJoP16Yvs01WJbN37zBnelSSx-8AktsZrw7BNF7HAV0uFVsvB1MIj78F5DcWZvE8ztrLWlbYAQnAzWt5Srn_UkUxWch6qJ7ABbW09uh5D6X2Yj0izYvj7ryrFt7iozGPzVGLynyvDDwRscKVebXj0gDI5JbwcLKxso')"></div>
+                    </div>
+                    <div class="p-stack-lg flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">Classic Elixir</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Smooth, bold, and pure. Our signature house blend.</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-headline-sm text-headline-sm text-secondary">$6.50</span>
+                            <button class="buy-btn bg-secondary text-on-secondary px-stack-md py-2 font-label-caps text-label-caps rounded-full transition-all active:scale-90" 
+                                    data-id="classic" 
+                                    data-name="Classic Elixir" 
+                                    data-price="6.50" 
+                                    data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuAq6riTohbTVsMVYFsMlLLYT0BGebeca-IXFWtNgPzKAJ7bwnXPCKima7Z-8aUtSxoe7_Vx2k2DmunMPA5KiTPTmSWn_bkqUFJrmfxPTPmAoOJoP16Yvs01WJbN37zBnelSSx-8AktsZrw7BNF7HAV0uFVsvB1MIj78F5DcWZvE8ztrLWlbYAQnAzWt5Srn_UkUxWch6qJ7ABbW09uh5D6X2Yj0izYvj7ryrFt7iozGPzVGLynyvDDwRscKVebXj0gDI5JbwcLKxso">
+                                BUY NOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card: Chocolate -->
+                <div class="scroll-reveal glass-card group rounded-[32px] overflow-hidden flex flex-col" style="transition-delay: 100ms;">
+                    <div class="relative h-72 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCU15BsXH5Ysw3a2AwG2NO1m7KJsTIr2MghOvRPxbYvWlTF_uBa5RvCVmejzD9ww-gQyx9JjafUuYR0AvLkxKlVL2To6DFsmribuR99nVBzdhcrBCC70n0TWQ25J-JSZINO91oEQbAlP9nMsZXL6yW4wE9orruHu-Ep8SujAytOa-06ITv13QDWww2tbrsuWqmovO9C5ei9SFhBT6E9MJjg-JlJ89Bn5j7hTazRgwcg3U00cSQQ0M4lxMqNBGmQvwDDRcbRukziXhQ')"></div>
+                    </div>
+                    <div class="p-stack-lg flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">Dark Chocolate</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Infused with 70% dark Belgian cocoa for ultimate indulgence.</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-headline-sm text-headline-sm text-secondary">$7.25</span>
+                            <button class="buy-btn bg-secondary text-on-secondary px-stack-md py-2 font-label-caps text-label-caps rounded-full transition-all active:scale-90" 
+                                    data-id="chocolate" 
+                                    data-name="Dark Chocolate" 
+                                    data-price="7.25" 
+                                    data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuCU15BsXH5Ysw3a2AwG2NO1m7KJsTIr2MghOvRPxbYvWlTF_uBa5RvCVmejzD9ww-gQyx9JjafUuYR0AvLkxKlVL2To6DFsmribuR99nVBzdhcrBCC70n0TWQ25J-JSZINO91oEQbAlP9nMsZXL6yW4wE9orruHu-Ep8SujAytOa-06ITv13QDWww2tbrsuWqmovO9C5ei9SFhBT6E9MJjg-JlJ89Bn5j7hTazRgwcg3U00cSQQ0M4lxMqNBGmQvwDDRcbRukziXhQ">
+                                BUY NOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card: Vanilla -->
+                <div class="scroll-reveal glass-card group rounded-[32px] overflow-hidden flex flex-col" style="transition-delay: 200ms;">
+                    <div class="relative h-72 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDc3sWnLQHSBGKrvfUO4JTePcRSwdAvr6lVxfE76uJRJGFHb381fW_voJRg5Le_f3wNBjZGQ1erJ_u6VU9jtSJ5BO9j09FZ0XzJGEVhINBTQ0JdZneKimACyR10l4DDG8dZPxUuYO3m0h5_MqNbsPTtH1pN-E1jZ5lJtdJ-gwX6ddomOTflV9kPoy50Os6MUCzZWsUhItpom39aevknMv9lnxgP_BZSo55AhUfzd3lP4pw-9cgnG-KmW4UnqBTXPyKy0l9WQNlBVGE')"></div>
+                    </div>
+                    <div class="p-stack-lg flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">Velvet Vanilla</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Creamy Madagascar vanilla beans blended with light roast.</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-headline-sm text-headline-sm text-secondary">$7.00</span>
+                            <button class="buy-btn bg-secondary text-on-secondary px-stack-md py-2 font-label-caps text-label-caps rounded-full transition-all active:scale-90" 
+                                    data-id="vanilla" 
+                                    data-name="Velvet Vanilla" 
+                                    data-price="7.00" 
+                                    data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuDc3sWnLQHSBGKrvfUO4JTePcRSwdAvr6lVxfE76uJRJGFHb381fW_voJRg5Le_f3wNBjZGQ1erJ_u6VU9jtSJ5BO9j09FZ0XzJGEVhINBTQ0JdZneKimACyR10l4DDG8dZPxUuYO3m0h5_MqNbsPTtH1pN-E1jZ5lJtdJ-gwX6ddomOTflV9kPoy50Os6MUCzZWsUhItpom39aevknMv9lnxgP_BZSo55AhUfzd3lP4pw-9cgnG-KmW4UnqBTXPyKy0l9WQNlBVGE">
+                                BUY NOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Product Card: Mocha -->
+                <div class="scroll-reveal glass-card group rounded-[32px] overflow-hidden flex flex-col" style="transition-delay: 300ms;">
+                    <div class="relative h-72 overflow-hidden">
+                        <div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA0xtqdaPU4IDd1y5ng9_6YBsDuQy3I81Sxa_1sdmDtTu37jn9cOGxDOLMxnkP7kpFRGR1M3iP2lNOMh4u3mB3ycHJQOaeKO4ZK5l2dd4butMnx98yfB5_VuHGzxow5aGtBN59hCenclfVeLHnrEGoLPZn1kuQJxz3Ptg66w7KaeSIl7UeERb7Q5B6P1Yhuz-EFfAHKclD09R7V402ON_lKnp6j7sE6cQRv2fVQnTtldRxIS0DDGNpYdKfY98XLmFTs2O5bDg2S4Dc')"></div>
+                    </div>
+                    <div class="p-stack-lg flex-grow flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-headline-sm text-headline-sm text-primary mb-stack-sm">Mocha Swirl</h3>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-stack-md">Perfect balance of espresso intensity and sweet milk chocolate.</p>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="font-headline-sm text-headline-sm text-secondary">$7.50</span>
+                            <button class="buy-btn bg-secondary text-on-secondary px-stack-md py-2 font-label-caps text-label-caps rounded-full transition-all active:scale-90" 
+                                    data-id="mocha" 
+                                    data-name="Mocha Swirl" 
+                                    data-price="7.50" 
+                                    data-image="https://lh3.googleusercontent.com/aida-public/AB6AXuA0xtqdaPU4IDd1y5ng9_6YBsDuQy3I81Sxa_1sdmDtTu37jn9cOGxDOLMxnkP7kpFRGR1M3iP2lNOMh4u3mB3ycHJQOaeKO4ZK5l2dd4butMnx98yfB5_VuHGzxow5aGtBN59hCenclfVeLHnrEGoLPZn1kuQJxz3Ptg66w7KaeSIl7UeERb7Q5B6P1Yhuz-EFfAHKclD09R7V402ON_lKnp6j7sE6cQRv2fVQnTtldRxIS0DDGNpYdKfY98XLmFTs2O5bDg2S4Dc">
+                                BUY NOW
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. ABOUT SECTION (Asymmetrical Layout) -->
+    <section id="about" class="px-margin-mobile py-section-gap max-w-container-max mx-auto bg-background">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+            <div class="md:col-span-7 order-2 md:order-1 scroll-reveal">
+                <p class="font-label-caps text-label-caps text-secondary mb-stack-md">OUR HERITAGE</p>
+                <h2 class="font-display-lg-mobile text-display-lg-mobile md:font-display-lg md:text-display-lg text-primary mb-stack-lg leading-tight">Crafted for the Discerning Palate</h2>
+                <div class="space-y-stack-md font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    <p>At Shubham, we believe cold coffee is not just a drink, but a meticulous extraction process. We source single-origin Arabica beans from high-altitude estates, roasted specifically to withstand the 18-hour cold steeping cycle.</p>
+                    <p>Every bottle is a testament to our artisanal approach—no artificial preservatives, just the pure, unadulterated essence of premium coffee beans and artisanal dairy alternatives.</p>
+                </div>
+            </div>
+            <div class="md:col-span-5 order-1 md:order-2 scroll-reveal mb-stack-lg md:mb-0">
+                <div class="aspect-[4/5] rounded-[48px] overflow-hidden shadow-2xl relative">
+                    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAL4k9Tf--3MYFRxoyYB4UuLLon2VrdUHRIfXCfGiQRnXdGF1x661-UwXoPdjyimZ0yRRwUy51BmNtY6MDIUxjqnIIrQNJv60FYab6xWBpsLondS3HAPJe_c4C1DYP5STymX2GtFfEJ-3ocVY15J0pvnvEofqfTjXtjFU8TlyI5bkZcy4zYQslAIcI1v5tso_4wLSxQUkx72B9qID-MMlZHmOgs1vhGHOdLzO8w0tzVNzLYH32eXu_pVHoJJ4kuMajyrOziDzdlHcU')"></div>
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/60 to-transparent"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALLERY (Marquee Row) -->
+    <section class="py-section-gap bg-surface-container-lowest overflow-hidden">
+        <div class="text-center mb-stack-lg scroll-reveal">
+            <h2 class="font-headline-md text-headline-md text-primary">#ShubhamColdBrew</h2>
+        </div>
+        <div class="flex gap-stack-md animate-marquee hover:pause whitespace-nowrap overflow-x-auto no-scrollbar px-margin-mobile">
+            <!-- Gallery Item 1 -->
+            <div class="w-64 h-80 rounded-2xl overflow-hidden flex-shrink-0 group scroll-reveal">
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBUPKXxVB4ZNuxFhuYD3Ba3zRT-nTEk-odVlwoxdBxhFE5Cj6fl1HygRSnZywh0eh7YX3V_BBVT_76qsQFp7qZEt9MWRetHxJgJy_eDKRGGeeZ5ec0CRx6ng8xApzudsfM4cDmqa82exgHbhkBa6fk_LPC4-vjr9_cyBUY-sGB7yFDSpgbidu0cqDYo4ebsSos8G6-5QS30v4n0nFaiUL3oDRs_crfuFfGH1KY3jDIj22Lz189fvv3JoMp57GpxHlDIfHxoW8wpRkg')"></div>
+            </div>
+            <!-- Gallery Item 2 -->
+            <div class="w-64 h-96 rounded-2xl overflow-hidden flex-shrink-0 group scroll-reveal" style="transition-delay: 100ms;">
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDxILrtdpJD0beBkqLQR4tFl2VLK55K1CpuE8qc37FQIpVSX9XAOqPchbB8nSs_w07E9mjtShMmb0cUsLTVLgyN1TCMKTXFMiI-OWyK0UPIXIqfEdeuxLHoUY28rtapeknP6Bsi_nNruGj6ubjr-85VUmI2VGfxCVyWEI5V2FufiwsoV43bk0iwjDoVpcNc1LJlPgqLWdOBPCHb_gKahfFhVM7eerIxd-aL50U-3h1DJGIlgVYWnYQlyYwQLwlLsBq1zt78DfrNbE4')"></div>
+            </div>
+            <!-- Gallery Item 3 -->
+            <div class="w-64 h-80 rounded-2xl overflow-hidden flex-shrink-0 group scroll-reveal" style="transition-delay: 200ms;">
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDt8ntSNumtATJ5U1qcivfBgf1xkXx-VlMD0jk00iGS6CZmWE9NgRwxTz27ERjbKil0Ng5snIIKUaGE0IoG-Io2Or6IWhVmHFD9bhItGTsJjfNaMC03_yRzwi_fY6sUdxbOneZIuUEx91Yf_7zbHJE7gwh9aq9cet9tb5rHEZVt2XlkYNjhmOF-wufQ9N8cqeL36q5OqOPttwnxvtIsHIZDZMJyGhBjMgpi41apvsdAQFKfegws-sLSVCOKx9gfnXJCn55b9X4N2qg')"></div>
+            </div>
+            <!-- Gallery Item 4 -->
+            <div class="w-64 h-96 rounded-2xl overflow-hidden flex-shrink-0 group scroll-reveal" style="transition-delay: 300ms;">
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD_JPRG3WWcorgX4hFe9LUWwlmj-bQZmz_dKJoG3yyzdhqllEUq396MlJkV1Zxjemw_UsVRSSg0rwQOdxNA1IxVBuQYoFb7_-_GhRD0u1xm_AGZ_bfPl7tUshgBu1ozY4bfVqc9ThBX-KyPZEqy9gkn5qcYYkDieGnVNeMlepMcSvUZxks3qAOmV-0Scwr7m_DbA9b9gwNohzD6OlcXDsO_M0bxdybmJ3Nnog5b3cxZbOCHBPlMuCgb-gxi5rYvQid6pXNhRuGloYs')"></div>
+            </div>
+            <!-- Gallery Item 5 -->
+            <div class="w-64 h-80 rounded-2xl overflow-hidden flex-shrink-0 group scroll-reveal" style="transition-delay: 400ms;">
+                <div class="w-full h-full bg-cover bg-center transition-transform duration-500 group-hover:scale-110" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDK9URYNvSqiA1_HjATX8CgnA2SQ2e9TSZ-6S-RpzqqUrNeSKoFSDsy7tC4iOoPnj6aDEP4BEGi7cBGh3Ih5yQZog5XzSX8TSRxRluFSDbqHVUVeuXh0Sj8IcLLGNEoJSE4abMyemhxnR5JJgOzLrfLNFOxGRbDu3kFjsHVnwuwCIFisPIauAnk2q9N_bndheReFRJCbabE_q8zS0AoZ-heFAJWuG7x2vvt6rqDO4F_0BP2r3PXQtu3rNnU7qwUUViiorimXLTE5wU')"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. TESTIMONIALS -->
+    <section class="px-margin-mobile py-section-gap max-w-container-max mx-auto bg-background">
+        <div class="text-center mb-section-gap scroll-reveal">
+            <h2 class="font-headline-md text-headline-md text-primary">Pure Indulgence, Confirmed.</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+            <!-- Review 1 -->
+            <div class="glass-card p-stack-lg rounded-[32px] scroll-reveal">
+                <div class="flex gap-1 text-secondary mb-stack-md">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-lg text-body-lg text-on-surface mb-stack-lg italic">"The smoothest cold brew I've ever tasted. The chocolate notes are incredibly subtle but sophisticated. A true morning luxury."</p>
+                <div class="flex items-center gap-stack-md">
+                    <div class="w-12 h-12 rounded-full bg-primary-container border border-primary/20"></div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-primary">ALEXANDER R.</p>
+                        <p class="text-xs text-on-surface-variant">Connoisseur</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Review 2 -->
+            <div class="glass-card p-stack-lg rounded-[32px] scroll-reveal" style="transition-delay: 150ms;">
+                <div class="flex gap-1 text-secondary mb-stack-md">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                </div>
+                <p class="font-body-lg text-body-lg text-on-surface mb-stack-lg italic">"Finally, a bottled coffee that doesn't taste like chemicals. You can tell they use premium beans. The Vanilla is my absolute favorite."</p>
+                <div class="flex items-center gap-stack-md">
+                    <div class="w-12 h-12 rounded-full bg-primary-container border border-primary/20"></div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-primary">SOPHIA L.</p>
+                        <p class="text-xs text-on-surface-variant">Food Critic</p>
+                    </div>
+                </div>
+            </div>
+            <!-- Review 3 -->
+            <div class="glass-card p-stack-lg rounded-[32px] scroll-reveal" style="transition-delay: 300ms;">
+                <div class="flex gap-1 text-secondary mb-stack-md">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+                    <span class="material-symbols-outlined">star</span>
+                </div>
+                <p class="font-body-lg text-body-lg text-on-surface mb-stack-lg italic">"Packaging is stunning, but the coffee is even better. It arrives ice cold and stays fresh for days. Exceptional service."</p>
+                <div class="flex items-center gap-stack-md">
+                    <div class="w-12 h-12 rounded-full bg-primary-container border border-primary/20"></div>
+                    <div>
+                        <p class="font-label-caps text-label-caps text-primary">MARCUS T.</p>
+                        <p class="text-xs text-on-surface-variant">Daily Subscriber</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. CONTACT SECTION -->
+    <section class="px-margin-mobile py-section-gap bg-surface-container-low">
+        <div class="max-w-4xl mx-auto glass-card p-stack-lg md:p-section-gap rounded-[48px] scroll-reveal">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-section-gap">
+                <div>
+                    <h2 class="font-headline-md text-headline-md text-primary mb-stack-md">Connect With Us</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-stack-lg">Have questions about our brewing process or wholesale opportunities? Our concierge is here to help.</p>
+                    <div class="space-y-stack-md">
+                        <div class="flex items-center gap-stack-md text-secondary">
+                            <span class="material-symbols-outlined">mail</span>
+                            <span class="font-body-md text-on-surface">concierge@shubham.coffee</span>
+                        </div>
+                        <div class="flex items-center gap-stack-md text-secondary">
+                            <span class="material-symbols-outlined">location_on</span>
+                            <span class="font-body-md text-on-surface">Artisan District, New Delhi</span>
+                        </div>
+                    </div>
+                    <div class="flex gap-stack-md mt-section-gap">
+                        <a class="w-12 h-12 flex items-center justify-center rounded-full border border-secondary/30 text-secondary hover:bg-secondary hover:text-on-secondary transition-all" href="#">
+                            <svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.791 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg>
+                        </a>
+                        <a class="w-12 h-12 flex items-center justify-center rounded-full border border-secondary/30 text-secondary hover:bg-secondary hover:text-on-secondary transition-all" href="#">
+                            <svg class="w-6 h-6 fill-current" viewbox="0 0 24 24"><path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+                <form class="space-y-stack-md" onsubmit="event.preventDefault();">
+                    <div class="relative">
+                        <input class="w-full bg-background border-outline-variant text-on-surface py-4 px-6 rounded-2xl focus:ring-secondary focus:border-secondary transition-all placeholder:text-outline/50 font-label-caps text-label-caps" placeholder="YOUR NAME" type="text"/>
+                    </div>
+                    <div class="relative">
+                        <input class="w-full bg-background border-outline-variant text-on-surface py-4 px-6 rounded-2xl focus:ring-secondary focus:border-secondary transition-all placeholder:text-outline/50 font-label-caps text-label-caps" placeholder="EMAIL ADDRESS" type="email"/>
+                    </div>
+                    <div class="relative">
+                        <textarea class="w-full bg-background border-outline-variant text-on-surface py-4 px-6 rounded-2xl focus:ring-secondary focus:border-secondary transition-all placeholder:text-outline/50 font-label-caps text-label-caps" placeholder="HOW CAN WE ASSIST?" rows="4"></textarea>
+                    </div>
+                    <button class="w-full bg-secondary text-on-secondary py-4 rounded-2xl font-label-caps text-label-caps transition-transform active:scale-95 shadow-xl">SEND MESSAGE</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="w-full pt-section-gap pb-stack-lg bg-surface-container-lowest border-t border-outline-variant/20">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter px-margin-mobile md:px-gutter max-w-container-max mx-auto">
+            <div class="md:col-span-4 mb-stack-lg md:mb-0">
+                <span class="font-headline-sm text-headline-sm text-primary">SHUBHAM COLD COFFEE</span>
+                <p class="font-body-md text-body-md text-on-surface-variant mt-stack-md">Elevating your daily coffee ritual through meticulous artisanal extraction and premium global sourcing.</p>
+            </div>
+            <div class="md:col-span-2">
+                <p class="font-label-caps text-label-caps text-primary mb-stack-md">NAVIGATE</p>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-on-surface-variant hover:text-secondary-fixed-dim transition-all" href="#collection">Collection</a></li>
+                    <li><a class="font-body-md text-on-surface-variant hover:text-secondary-fixed-dim transition-all" href="#about">Our Story</a></li>
+                    <li><a class="font-body-md text-on-surface-variant hover:text-secondary-fixed-dim transition-all" href="#about">Stockists</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-2">
+                <p class="font-label-caps text-label-caps text-primary mb-stack-md">JOURNAL</p>
+                <ul class="space-y-2">
+                    <li><a class="font-body-md text-on-surface-variant hover:text-secondary-fixed-dim transition-all" href="#">Coffee Science</a></li>
+                    <li><a class="font-body-md text-on-surface-variant hover:text-secondary-fixed-dim transition-all" href="#">Brew Guides</a></li>
+                    <li><a class="font-body-md text-on-surface-variant hover:text-secondary-fixed-dim transition-all" href="#">Sustainability</a></li>
+                </ul>
+            </div>
+            <div class="md:col-span-4">
+                <p class="font-label-caps text-label-caps text-primary mb-stack-md">NEWSLETTER</p>
+                <div class="flex gap-2">
+                    <input class="bg-surface border-outline-variant text-on-surface px-4 py-2 rounded-lg flex-grow text-sm" placeholder="EMAIL" type="email"/>
+                    <button class="bg-primary-container text-primary px-4 py-2 rounded-lg text-sm font-bold">JOIN</button>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-container-max mx-auto px-margin-mobile md:px-gutter mt-section-gap text-center md:text-left">
+            <p class="font-body-md text-body-md text-on-surface-variant opacity-80">© 2026 SHUBHAM COLD COFFEE. ARTISANAL INDULGENCE.</p>
+        </div>
+    </footer>
+
+    <!-- Cart Drawer slide-over container -->
+    <div id="cart-drawer" class="fixed inset-0 z-[1000] invisible transition-all duration-500">
+        <!-- Backdrop overlay -->
+        <div id="cart-overlay" class="absolute inset-0 bg-background/60 backdrop-blur-sm opacity-0 transition-opacity duration-500 pointer-events-auto"></div>
+        <!-- Drawer content panel -->
+        <div id="cart-panel" class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-surface-container-high border-l border-outline-variant/20 shadow-2xl flex flex-col translate-x-full transition-transform duration-500 pointer-events-auto">
+            <!-- Header -->
+            <div class="p-6 border-b border-outline-variant/20 flex justify-between items-center bg-surface">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-secondary text-2xl" style="font-variation-settings: 'FILL' 1;">shopping_bag</span>
+                    <h2 class="font-headline-sm text-headline-sm text-primary">Your Cart</h2>
+                </div>
+                <button id="cart-close-btn" class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-1">
+                    <span class="material-symbols-outlined text-2xl">close</span>
+                </button>
+            </div>
+            <!-- Items Container -->
+            <div id="cart-items-container" class="flex-grow p-6 overflow-y-auto space-y-4 no-scrollbar">
+                <!-- Cart items list (rendered by script) -->
+                <div class="text-center py-12 text-on-surface-variant">
+                    <span class="material-symbols-outlined text-4xl mb-2 text-outline/40">shopping_cart_off</span>
+                    <p class="font-body-md">Your cart is currently empty.</p>
+                </div>
+            </div>
+            <!-- Footer -->
+            <div class="p-6 border-t border-outline-variant/20 bg-surface">
+                <div class="flex justify-between items-center mb-6">
+                    <span class="font-label-caps text-label-caps text-on-surface-variant">Subtotal</span>
+                    <span id="cart-subtotal" class="font-headline-sm text-headline-sm text-secondary">$0.00</span>
+                </div>
+                <button id="checkout-btn" class="w-full bg-secondary text-on-secondary py-4 rounded-full font-label-caps text-label-caps font-bold transition-all active:scale-[0.98] hover:shadow-[0_0_20px_rgba(249,186,130,0.3)]">
+                    PROCEED TO CHECKOUT
+                </button>
+                <button id="cart-continue-btn" class="w-full text-center text-primary font-label-caps text-label-caps text-xs py-3 mt-1 hover:underline transition-all">
+                    CONTINUE SHOPPING
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications Floating Stack -->
+    <div id="toast-container" class="fixed top-28 right-6 z-[10000] flex flex-col gap-3 pointer-events-none max-w-sm w-full"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
