@@ -1,0 +1,766 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100514">
+<title>For My Favourite Person ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Great+Vibes&display=swap');
+
+:root {
+  --pink: #ff4f91;
+  --purple: #a855f7;
+  --white: #fff5fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: #100514;
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+}
+
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 15%, #10051455 65%, #100514 100%),
+    linear-gradient(0deg, #100514aa, transparent 55%);
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px 20px;
+  pointer-events: none;
+}
+
+.eyebrow {
+  color: #ff9bc2;
+  font-size: 10px;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  margin: 0 0 15px;
+  animation: fadeIn 1.5s ease both;
+}
+
+h1 {
+  font-family: 'Great Vibes', cursive;
+  font-size: clamp(46px, 8vw, 85px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+  background: linear-gradient(120deg, #fff, #ffb3d1, #f0abfc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 20px #ff4f9144);
+  animation: fadeIn 1.8s ease both;
+}
+
+.subtitle {
+  max-width: 340px;
+  margin: 15px 0 0;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 1px;
+  color: #eed9e8;
+  animation: fadeIn 2.2s ease both;
+}
+
+.spacer {
+  height: clamp(235px, 42vh, 370px);
+  min-height: 235px;
+  max-height: 370px;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  animation: fadeIn 2.5s ease both;
+  pointer-events: auto;
+}
+
+button {
+  cursor: pointer;
+  color: white;
+  font-family: inherit;
+  letter-spacing: .6px;
+  border: 1px solid #ffb0d4a0;
+  border-radius: 50px;
+  padding: 15px 30px;
+  background: linear-gradient(120deg, #fa438b, #b344df);
+  box-shadow: 0 0 25px #fa438b50, inset 0 1px 0 #ffffff55;
+  transition: transform .25s, box-shadow .25s;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+button:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 0 40px #fa438b99;
+}
+
+button:active { transform: scale(.97); }
+
+.hint {
+  font-size: 10px;
+  color: #d9b9d0;
+  letter-spacing: 2px;
+}
+
+#surprise {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  background: #100514c9;
+  backdrop-filter: blur(12px);
+}
+
+#surprise.show { display: flex; }
+
+.letter {
+  width: min(100%, 410px);
+  padding: 35px 25px;
+  border: 1px solid #ff9ac74a;
+  border-radius: 25px;
+  background: linear-gradient(145deg, #32152eec, #180b25f5);
+  box-shadow: 0 0 65px #ff4f9125;
+  animation: pop .55s cubic-bezier(.2,.8,.2,1) both;
+}
+
+.letter-heart {
+  font-size: 43px;
+  animation: beat 1.2s infinite;
+}
+
+.letter h2 {
+  font: 400 45px 'Great Vibes', cursive;
+  color: #ff9bc7;
+  margin: 12px 0;
+}
+
+.letter p {
+  color: #f6e5ef;
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-line;
+}
+
+.signature {
+  font: 28px 'Great Vibes', cursive;
+  color: #ff9bc7;
+  margin: 20px 0;
+}
+
+.close {
+  padding: 11px 24px;
+  font-size: 11px;
+}
+
+#music {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  z-index: 4;
+  padding: 11px 15px;
+  font-size: 11px;
+  background: #ffffff0b;
+  backdrop-filter: blur(10px);
+  border-color: #ffffff35;
+}
+
+#toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  z-index: 4;
+  transform: translateX(-50%);
+  color: #ffb7d6;
+  font-size: 10px;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes beat {
+  0%,100% { transform: scale(1); }
+  50% { transform: scale(1.14); }
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(.8) translateY(15px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+@media(max-height: 700px) {
+  .content { padding: 15px; }
+  .eyebrow { margin-bottom: 8px; }
+  .subtitle { margin-top: 8px; }
+  .spacer { height: 25vh; min-height: 140px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+<canvas id="universe"></canvas>
+<div class="vignette"></div>
+
+<button id="music" type="button">♫ Ambient sound: OFF</button>
+
+<main class="content">
+  <p class="eyebrow">A little universe, just for you</p>
+
+  <!-- CHANGE THE HEADING HERE -->
+  <h1>Hey, My Love ❤️</h1>
+
+  <p class="subtitle">
+    Out of all the stars in the universe,<br>
+    my favourite will always be you.
+  </p>
+
+  <div class="spacer"></div>
+
+  <div class="actions">
+    <button id="loveButton" type="button">
+      OPEN MY HEART ❤️
+    </button>
+    <span class="hint">MADE WITH LOVE, JUST FOR YOU</span>
+  </div>
+</main>
+
+<section id="surprise" role="dialog"
+         aria-modal="true" aria-labelledby="letterTitle">
+  <div class="letter">
+    <div class="letter-heart">💗</div>
+    <h2 id="letterTitle">For You, My Love</h2>
+    <p id="loveMessage">Every heartbeat has a little story,
+and somehow, mine keeps telling me about you.
+
+You make ordinary moments feel magical,
+and my world a little more beautiful.
+
+If I could give you one thing,
+I'd give you the chance to see yourself
+through my eyes. Then you'd know
+how special you really are. ❤️</p>
+    <div class="signature">Forever yours ♡</div>
+    <button class="close" id="closeButton" type="button">
+      HUGS & KISSES 💋
+    </button>
+  </div>
+</section>
+
+<div id="toast">MOVE YOUR MOUSE · TOUCH THE HEART ✨</div>
+
+<script type="module">
+import * as THREE from
+  'https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js';
+
+/* ======================================
+   PERSONALIZE YOUR LOVE WEBSITE HERE
+====================================== */
+
+const HER_NAME = 'My Love';  // Her name or nickname
+const YOUR_NAME = 'Your Boy'; // Your name
+
+document.querySelector('h1').textContent =
+  `Hey, ${HER_NAME} ❤️`;
+
+document.querySelector('.signature').textContent =
+  `Forever yours, ${YOUR_NAME} ♡`;
+
+document.querySelector('#letterTitle').textContent =
+  `For You, ${HER_NAME} 💗`;
+
+/* ======================================
+   THREE.JS 3D SCENE
+====================================== */
+
+const canvas = document.querySelector('#universe');
+
+const scene = new THREE.Scene();
+scene.fog = new THREE.FogExp2(0x100514, 0.018);
+
+const camera = new THREE.PerspectiveCamera(
+  45, innerWidth / innerHeight, 0.1, 150
+);
+camera.position.set(0, 0, 14);
+
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true,
+  powerPreference: 'high-performance'
+});
+
+renderer.setSize(innerWidth, innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.35;
+
+/* Lights */
+scene.add(new THREE.AmbientLight(0xffffff, 1.5));
+
+const pinkLight = new THREE.PointLight(0xff3388, 100, 40);
+pinkLight.position.set(-4, 3, 5);
+scene.add(pinkLight);
+
+const purpleLight = new THREE.PointLight(0x8b3dff, 100, 40);
+purpleLight.position.set(4, -2, 3);
+scene.add(purpleLight);
+
+const frontLight = new THREE.PointLight(0xffffff, 55, 25);
+frontLight.position.set(0, 2, 8);
+scene.add(frontLight);
+
+/* Create a genuine extruded 3D heart shape */
+function createHeartShape() {
+  const s = new THREE.Shape();
+  s.moveTo(0, -0.65);
+  s.bezierCurveTo(-0.15, -0.35, -1.15, 0.25, -1.15, 0.9);
+  s.bezierCurveTo(-1.15, 1.65, -0.15, 1.75, 0, 1.0);
+  s.bezierCurveTo(0.15, 1.75, 1.15, 1.65, 1.15, 0.9);
+  s.bezierCurveTo(1.15, 0.25, 0.15, -0.35, 0, -0.65);
+  return s;
+}
+
+const heartGeometry = new THREE.ExtrudeGeometry(
+  createHeartShape(),
+  {
+    depth: 0.55,
+    bevelEnabled: true,
+    bevelSegments: 5,
+    steps: 2,
+    bevelSize: 0.12,
+    bevelThickness: 0.12,
+    curveSegments: 20
+  }
+);
+
+heartGeometry.center();
+
+const heartMaterial = new THREE.MeshPhysicalMaterial({
+  color: 0xff176f,
+  metalness: 0.22,
+  roughness: 0.22,
+  clearcoat: 1,
+  clearcoatRoughness: 0.12,
+  emissive: 0x65001f,
+  emissiveIntensity: 0.65
+});
+
+const heart = new THREE.Mesh(heartGeometry, heartMaterial);
+heart.scale.setScalar(1.55);
+heart.rotation.x = 0;
+scene.add(heart);
+
+/* Pink and violet glow behind the heart */
+function createGlow(color, size, opacity) {
+  const material = new THREE.SpriteMaterial({
+    map: createGlowTexture(),
+    color,
+    transparent: true,
+    opacity,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending
+  });
+
+  const sprite = new THREE.Sprite(material);
+  sprite.scale.set(size, size, 1);
+  sprite.position.z = -2;
+  scene.add(sprite);
+  return sprite;
+}
+
+function createGlowTexture() {
+  const c = document.createElement('canvas');
+  c.width = c.height = 128;
+  const ctx = c.getContext('2d');
+  const g = ctx.createRadialGradient(64,64,0,64,64,64);
+  g.addColorStop(0, 'rgba(255,100,180,1)');
+  g.addColorStop(.3, 'rgba(255,50,140,.4)');
+  g.addColorStop(1, 'rgba(255,0,100,0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(0,0,128,128);
+  return new THREE.CanvasTexture(c);
+}
+
+const glow = createGlow(0xff3b94, 8, 0.22);
+
+/* Tiny star particles */
+const starCount = 1400;
+const starPositions = new Float32Array(starCount * 3);
+const starColors = new Float32Array(starCount * 3);
+
+for (let i = 0; i < starCount; i++) {
+  starPositions[i*3] = (Math.random() - .5) * 35;
+  starPositions[i*3+1] = (Math.random() - .5) * 25;
+  starPositions[i*3+2] = (Math.random() - .5) * 35;
+
+  const shade = Math.random();
+  starColors[i*3] = 0.8 + shade * .2;
+  starColors[i*3+1] = 0.35 + shade * .35;
+  starColors[i*3+2] = 0.65 + shade * .35;
+}
+
+const starGeometry = new THREE.BufferGeometry();
+starGeometry.setAttribute(
+  'position', new THREE.BufferAttribute(starPositions, 3)
+);
+starGeometry.setAttribute(
+  'color', new THREE.BufferAttribute(starColors, 3)
+);
+
+const stars = new THREE.Points(
+  starGeometry,
+  new THREE.PointsMaterial({
+    size: 0.045,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.9,
+    sizeAttenuation: true,
+    depthWrite: false
+  })
+);
+scene.add(stars);
+
+/* Floating miniature 3D hearts */
+const floaters = [];
+const smallHeartGeometry = new THREE.ShapeGeometry(
+  createHeartShape(), 12
+);
+
+for (let i = 0; i < 32; i++) {
+  const material = new THREE.MeshBasicMaterial({
+    color: [0xff5c9c, 0xffb5d4, 0xc084fc][i % 3],
+    transparent: true,
+    opacity: 0.35 + Math.random() * 0.45,
+    side: THREE.DoubleSide,
+    depthWrite: false
+  });
+
+  const mesh = new THREE.Mesh(smallHeartGeometry, material);
+  const scale = 0.06 + Math.random() * 0.13;
+  mesh.scale.setScalar(scale);
+  mesh.position.set(
+    (Math.random() - .5) * 15,
+    (Math.random() - .5) * 12,
+    (Math.random() - .5) * 8
+  );
+
+  mesh.userData = {
+    speed: 0.25 + Math.random() * 0.65,
+    phase: Math.random() * Math.PI * 2,
+    drift: (Math.random() - .5) * 0.3
+  };
+
+  scene.add(mesh);
+  floaters.push(mesh);
+}
+
+/* Mouse and touch interaction */
+const pointer = new THREE.Vector2(0, 0);
+const targetRotation = new THREE.Vector2(0, 0);
+const raycaster = new THREE.Raycaster();
+const pointerNDC = new THREE.Vector2();
+
+function movePointer(x, y) {
+  pointer.x = (x / innerWidth - .5) * 2;
+  pointer.y = (y / innerHeight - .5) * 2;
+
+  targetRotation.y = pointer.x * 0.32;
+  targetRotation.x = pointer.y * 0.22;
+}
+
+addEventListener('pointermove', e => {
+  movePointer(e.clientX, e.clientY);
+});
+
+addEventListener('pointerdown', e => {
+  pointerNDC.x = (e.clientX / innerWidth) * 2 - 1;
+  pointerNDC.y = -(e.clientY / innerHeight) * 2 + 1;
+  raycaster.setFromCamera(pointerNDC, camera);
+
+  if (raycaster.intersectObject(heart).length > 0) {
+    burstHearts();
+  }
+});
+
+/* Click the button to create a heart explosion */
+const surprise = document.querySelector('#surprise');
+let explosionUntil = 0;
+
+function burstHearts() {
+  explosionUntil = performance.now() + 1300;
+
+  for (let i = 0; i < 14; i++) {
+    const particle = new THREE.Mesh(
+      smallHeartGeometry,
+      new THREE.MeshBasicMaterial({
+        color: [0xff7eb6, 0xffd1e5, 0xc084fc][i % 3],
+        side: THREE.DoubleSide,
+        transparent: true,
+        opacity: 1
+      })
+    );
+
+    particle.position.copy(heart.position);
+    particle.position.z += 0.4;
+    particle.scale.setScalar(0.12 + Math.random() * 0.13);
+
+    const angle = Math.random() * Math.PI * 2;
+    particle.userData = {
+      vx: Math.cos(angle) * (1 + Math.random() * 3),
+      vy: Math.sin(angle) * (1 + Math.random() * 3),
+      life: 1
+    };
+
+    scene.add(particle);
+    explosions.push(particle);
+  }
+}
+
+const explosions = [];
+
+document.querySelector('#loveButton').addEventListener('click', () => {
+  surprise.classList.add('show');
+  burstHearts();
+});
+
+document.querySelector('#closeButton').addEventListener('click', () => {
+  surprise.classList.remove('show');
+});
+
+surprise.addEventListener('click', e => {
+  if (e.target === surprise) surprise.classList.remove('show');
+});
+
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') surprise.classList.remove('show');
+});
+
+/* Optional ambient music generated with Web Audio */
+let audioContext = null;
+let masterGain = null;
+let musicOn = false;
+let musicNodes = [];
+
+function startMusic() {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  masterGain = audioContext.createGain();
+  masterGain.gain.value = 0.045;
+  masterGain.connect(audioContext.destination);
+
+  // A gentle, original ambient chord progression.
+  const chords = [
+    [261.63, 329.63, 392.00],
+    [220.00, 261.63, 329.63],
+    [174.61, 220.00, 261.63],
+    [196.00, 246.94, 293.66]
+  ];
+
+  chords.forEach((chord, index) => {
+    chord.forEach((frequency, j) => {
+      const osc = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      const filter = audioContext.createBiquadFilter();
+
+      osc.type = j === 0 ? 'sine' : 'triangle';
+      osc.frequency.value = frequency / 2;
+      filter.type = 'lowpass';
+      filter.frequency.value = 700;
+      gain.gain.value = 0.0001;
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(masterGain);
+
+      osc.start();
+      musicNodes.push({osc, gain, index, j});
+    });
+  });
+
+  musicOn = true;
+  document.querySelector('#music').textContent = '♫ Ambient sound: ON';
+  playChord(0);
+}
+
+let chordTimer = null;
+
+function playChord(index) {
+  if (!musicOn || !audioContext) return;
+
+  const now = audioContext.currentTime;
+  musicNodes.forEach(({gain, index: group, j}) => {
+    const active = group === index;
+    gain.gain.cancelScheduledValues(now);
+    gain.gain.setTargetAtTime(active ? (j === 0 ? .16 : .055) : .0001,
+                              now, .8);
+  });
+
+  chordTimer = setTimeout(() => playChord((index + 1) % 4), 3500);
+}
+
+function stopMusic() {
+  musicOn = false;
+  clearTimeout(chordTimer);
+
+  if (audioContext) {
+    musicNodes.forEach(({osc}) => {
+      try { osc.stop(); } catch {}
+    });
+    audioContext.close();
+  }
+
+  musicNodes = [];
+  audioContext = null;
+  masterGain = null;
+  document.querySelector('#music').textContent = '♫ Ambient sound: OFF';
+}
+
+document.querySelector('#music').addEventListener('click', async () => {
+  if (musicOn) {
+    stopMusic();
+  } else {
+    try {
+      startMusic();
+    } catch (error) {
+      document.querySelector('#music').textContent = 'Audio unavailable';
+    }
+  }
+});
+
+/* Animation loop */
+const clock = new THREE.Clock();
+let frame = 0;
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  const elapsed = clock.getElapsedTime();
+  const dt = Math.min(clock.getDelta(), 0.05);
+  frame++;
+
+  // Floating, rotating, breathing heart
+  heart.rotation.y += (targetRotation.y - heart.rotation.y) * 0.035;
+  heart.rotation.x += (targetRotation.x - heart.rotation.x) * 0.035;
+  heart.rotation.z = Math.sin(elapsed * 0.65) * 0.035;
+  heart.position.y = Math.sin(elapsed * 1.4) * 0.15;
+
+  const beat = 1 + 0.035 * Math.pow(
+    Math.max(0, Math.sin(elapsed * 3.1)), 8
+  );
+  heart.scale.setScalar(1.55 * beat);
+
+  heartMaterial.emissiveIntensity =
+    0.5 + 0.25 * (1 + Math.sin(elapsed * 2));
+
+  glow.material.opacity = 0.17 + 0.08 * Math.sin(elapsed * 1.7);
+  glow.position.y = heart.position.y;
+
+  stars.rotation.y = elapsed * 0.008;
+  stars.rotation.x = Math.sin(elapsed * 0.08) * 0.04;
+
+  floaters.forEach(mesh => {
+    const u = mesh.userData;
+    mesh.position.y += dt * u.speed;
+    mesh.position.x += Math.sin(elapsed + u.phase) * dt * u.drift;
+    mesh.rotation.z += dt * 0.25;
+
+    if (mesh.position.y > 7) {
+      mesh.position.y = -7;
+      mesh.position.x = (Math.random() - .5) * 15;
+    }
+  });
+
+  for (let i = explosions.length - 1; i >= 0; i--) {
+    const p = explosions[i];
+    const u = p.userData;
+
+    p.position.x += u.vx * dt;
+    p.position.y += u.vy * dt;
+    p.position.z += dt * 0.4;
+    u.vy -= dt * 1.2;
+    u.life -= dt * 0.8;
+    p.material.opacity = Math.max(0, u.life);
+    p.rotation.z += dt;
+
+    if (u.life <= 0) {
+      scene.remove(p);
+      p.geometry.dispose();
+      p.material.dispose();
+      explosions.splice(i, 1);
+    }
+  }
+
+  // Smooth cinematic camera drift
+  camera.position.x += (pointer.x * 0.28 - camera.position.x) * 0.015;
+  camera.position.y += (-pointer.y * 0.2 - camera.position.y) * 0.015;
+  camera.lookAt(0, 0, 0);
+
+  renderer.render(scene, camera);
+}
+
+animate();
+
+/* Responsive resize */
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = innerWidth < 600 ? 52 : 45;
+  camera.updateProjectionMatrix();
+
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+});
+
+camera.fov = innerWidth < 600 ? 52 : 45;
+camera.updateProjectionMatrix();
+</script>
+</body>
+</html>

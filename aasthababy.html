@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aastha ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  background: #08030d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-family: Georgia, serif;
+}
+
+.container {
+  text-align: center;
+  width: 100%;
+  padding: 20px;
+}
+
+svg {
+  width: min(75vw, 390px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 0 12px #ff2e83);
+}
+
+/* The heart is drawn stroke by stroke */
+.heart-outline {
+  fill: none;
+  stroke: #ff4f91;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: drawHeart 4s ease-in-out forwards,
+             glow 2s ease-in-out 4s infinite alternate;
+}
+
+.heart-inner {
+  fill: url(#heartGradient);
+  opacity: 0;
+  animation: fillHeart 1.5s ease 3.7s forwards;
+}
+
+.spark {
+  fill: #fff;
+  opacity: 0;
+  filter: drop-shadow(0 0 5px #ff72b6);
+  animation: sparkle 1.5s ease-in-out infinite alternate;
+}
+
+.name {
+  margin-top: 5px;
+  font-size: clamp(35px, 8vw, 60px);
+  letter-spacing: 8px;
+  color: #ff8fbd;
+  opacity: 0;
+  transform: translateY(25px);
+  text-shadow: 0 0 12px #ff2e83, 0 0 35px #ff2e83;
+  animation: revealName 1.8s ease 4.8s forwards;
+}
+
+.love {
+  margin-top: 14px;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  letter-spacing: 9px;
+  color: #ffd0e3;
+  opacity: 0;
+  animation: revealName 1.5s ease 5.8s forwards;
+}
+
+@keyframes drawHeart {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fillHeart {
+  to { opacity: .24; }
+}
+
+@keyframes revealName {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes glow {
+  from { stroke: #ff4f91; }
+  to {
+    stroke: #ffc1dc;
+    filter: drop-shadow(0 0 12px #ff3d92);
+  }
+}
+
+@keyframes sparkle {
+  from { opacity: .1; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.5); }
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <svg viewBox="0 0 300 280" aria-label="A heart being drawn">
+    <defs>
+      <linearGradient id="heartGradient" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#ff9ec9"/>
+        <stop offset="50%" stop-color="#ff2879"/>
+        <stop offset="100%" stop-color="#8e003f"/>
+      </linearGradient>
+    </defs>
+
+    <!-- Fill appears after the outline is drawn -->
+    <path class="heart-inner"
+      d="M150 248
+         C128 220 30 157 30 91
+         C30 23 112 15 150 75
+         C188 15 270 23 270 91
+         C270 157 172 220 150 248 Z"/>
+
+    <!-- One continuous outline, drawn by an invisible hand -->
+    <path class="heart-outline"
+      d="M150 248
+         C128 220 30 157 30 91
+         C30 23 112 15 150 75
+         C188 15 270 23 270 91
+         C270 157 172 220 150 248 Z"/>
+
+    <circle class="spark" cx="72" cy="77" r="3"
+      style="animation-delay:.3s"/>
+    <circle class="spark" cx="220" cy="63" r="3"
+      style="animation-delay:1s"/>
+    <circle class="spark" cx="150" cy="245" r="3"
+      style="animation-delay:1.5s"/>
+  </svg>
+
+  <div class="name">AASTHA ❤️</div>
+  <div class="love">MADE WITH LOVE</div>
+
+</div>
+</body>
+</html>

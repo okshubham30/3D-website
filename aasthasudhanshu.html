@@ -1,0 +1,468 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09030e">
+<title>For Aastha | With Love</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #ff559e;
+  --rose: #ffb3d4;
+  --gold: #ffd8b0;
+  --night: #09030e;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--night);
+}
+
+body {
+  color: #fff2f8;
+  font-family: Montserrat, sans-serif;
+}
+
+#universe {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.ambient {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 43%, #58153555 0%, transparent 43%),
+    radial-gradient(ellipse at 50% 100%, #3a0b3650, transparent 55%),
+    linear-gradient(180deg, #09030e22, #09030e77);
+}
+
+.grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .12;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E");
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.artwork {
+  width: min(100%, 580px);
+  text-align: center;
+  transform: translateY(-1vh);
+}
+
+.eyebrow {
+  font-size: 9px;
+  letter-spacing: 6px;
+  color: #e7b3cf;
+  opacity: 0;
+  animation: reveal 1.5s ease .2s forwards;
+}
+
+.heading {
+  font: 40px 'Great Vibes', cursive;
+  color: #ffe1ee;
+  margin: 14px 0 0;
+  opacity: 0;
+  animation: reveal 1.8s ease .4s forwards;
+}
+
+.art {
+  position: relative;
+  width: min(88vw, 390px);
+  margin: -2px auto -10px;
+}
+
+.art svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.heart-path {
+  fill: none;
+  stroke: url(#heartStroke);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  filter: url(#glow);
+  animation: draw 3.4s cubic-bezier(.55,.05,.3,1) 1.4s forwards;
+}
+
+.heart-fill {
+  fill: url(#heartFill);
+  opacity: 0;
+  transform-origin: center;
+  animation: fillHeart 1.8s ease 4.25s forwards;
+}
+
+.inner-line {
+  fill: none;
+  stroke: #ffd3e7;
+  stroke-width: 1;
+  stroke-dasharray: 350;
+  stroke-dashoffset: 350;
+  opacity: .65;
+  animation: draw 2.4s ease 3.7s forwards;
+}
+
+.pulse {
+  transform-origin: 180px 155px;
+  animation: heartbeat 2.4s ease-in-out 5s infinite;
+}
+
+.orbit {
+  fill: none;
+  stroke: #ffb9d7;
+  stroke-width: .7;
+  opacity: 0;
+  stroke-dasharray: 2 9;
+  animation: orbitReveal 2s ease 4.2s forwards,
+             orbitGlow 8s linear 6s infinite;
+}
+
+.pen-light {
+  opacity: 0;
+  fill: #fff;
+  filter: url(#glow);
+  animation: penTravel 3.4s linear 1.4s forwards;
+}
+
+.name-area {
+  position: relative;
+  margin: -4px auto 0;
+  width: min(100%, 480px);
+}
+
+.name-svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.name-stroke {
+  font-family: 'Great Vibes', cursive;
+  font-size: 100px;
+  text-anchor: middle;
+  fill: transparent;
+  stroke: #ffb6d5;
+  stroke-width: .8;
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: url(#textGlow);
+  animation: writeName 4.2s ease-in-out 5.1s forwards;
+}
+
+.name-fill {
+  font-family: 'Great Vibes', cursive;
+  font-size: 100px;
+  text-anchor: middle;
+  fill: url(#nameGradient);
+  opacity: 0;
+  filter: drop-shadow(0 0 13px #ff4387aa);
+  animation: nameGlow 2s ease 8.5s forwards;
+}
+
+.subtitle {
+  margin-top: 1px;
+  font-size: 10px;
+  letter-spacing: 7px;
+  color: #ffbed9;
+  opacity: 0;
+  transform: translateY(8px);
+  animation: reveal 1.5s ease 9s forwards;
+}
+
+.bottom-note {
+  margin-top: 30px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #b78ba9;
+  opacity: 0;
+  animation: reveal 2s ease 10s forwards;
+}
+
+.bottom-note span {
+  color: #ff7eaf;
+  margin: 0 8px;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes fillHeart {
+  0% { opacity: 0; }
+  100% { opacity: .24; }
+}
+
+@keyframes writeName {
+  0% { stroke-dashoffset: 1100; }
+  100% { stroke-dashoffset: 0; }
+}
+
+@keyframes nameGlow {
+  to { opacity: 1; }
+}
+
+@keyframes reveal {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  8% { transform: scale(1.035); }
+  16% { transform: scale(1); }
+  24% { transform: scale(1.05); }
+  38% { transform: scale(1); }
+}
+
+@keyframes orbitReveal {
+  to { opacity: .5; }
+}
+
+@keyframes orbitGlow {
+  50% { stroke: #ffe1ef; opacity: .8; }
+}
+
+@keyframes penTravel {
+  0% { opacity: 1; }
+  96% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media(max-height: 720px) {
+  .artwork { transform: scale(.83); }
+  .bottom-note { margin-top: 18px; }
+}
+
+@media(max-width: 430px) {
+  .artwork { transform: translateY(-1vh) scale(.96); }
+  .eyebrow { letter-spacing: 4px; }
+  .subtitle { letter-spacing: 5px; }
+}
+
+@media(prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="universe"></canvas>
+<div class="ambient"></div>
+<div class="grain"></div>
+
+<main class="page">
+  <section class="artwork">
+
+    <div class="eyebrow">A LITTLE PIECE OF MY HEART</div>
+    <div class="heading">Somewhere between stars and dreams</div>
+
+    <div class="art">
+      <svg viewBox="0 0 360 330" role="img"
+           aria-label="A glowing heart being drawn">
+
+        <defs>
+          <linearGradient id="heartStroke" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#fff2f8"/>
+            <stop offset="35%" stop-color="#ff9bc8"/>
+            <stop offset="70%" stop-color="#ff398d"/>
+            <stop offset="100%" stop-color="#ffd6b7"/>
+          </linearGradient>
+
+          <linearGradient id="heartFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffb8d7"/>
+            <stop offset="100%" stop-color="#e90066"/>
+          </linearGradient>
+
+          <filter id="glow" x="-100%" y="-100%" width="300%" height="300%">
+            <feGaussianBlur stdDeviation="4" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+
+          <radialGradient id="halo">
+            <stop offset="0%" stop-color="#ff418e" stop-opacity=".34"/>
+            <stop offset="100%" stop-color="#ff418e" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <ellipse cx="180" cy="155" rx="150" ry="145" fill="url(#halo)"/>
+
+        <ellipse class="orbit" cx="180" cy="160" rx="148" ry="52"
+                 transform="rotate(-23 180 160)"/>
+        <ellipse class="orbit" cx="180" cy="160" rx="132" ry="43"
+                 transform="rotate(27 180 160)"/>
+
+        <g class="pulse">
+          <path class="heart-fill"
+            d="M180 259
+               C156 231 48 163 48 91
+               C48 21 133 13 180 80
+               C227 13 312 21 312 91
+               C312 163 204 231 180 259 Z"/>
+
+          <path class="heart-path"
+            d="M180 259
+               C156 231 48 163 48 91
+               C48 21 133 13 180 80
+               C227 13 312 21 312 91
+               C312 163 204 231 180 259 Z"/>
+
+          <path class="inner-line"
+            d="M180 235
+               C150 207 70 155 70 96
+               C70 48 130 37 165 86"/>
+
+          <circle class="pen-light" r="4">
+            <animateMotion
+              path="M180 259 C156 231 48 163 48 91 C48 21 133 13 180 80 C227 13 312 21 312 91 C312 163 204 231 180 259 Z"
+              begin="1.4s" dur="3.4s" fill="freeze"/>
+          </circle>
+        </g>
+      </svg>
+    </div>
+
+    <div class="name-area">
+      <svg class="name-svg" viewBox="0 0 480 120"
+           role="img" aria-label="Aastha, handwritten with love">
+        <defs>
+          <linearGradient id="nameGradient" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffe6f1"/>
+            <stop offset="50%" stop-color="#ff8fbd"/>
+            <stop offset="100%" stop-color="#fff0e6"/>
+          </linearGradient>
+
+          <filter id="textGlow" x="-30%" y="-50%" width="160%" height="200%">
+            <feGaussianBlur stdDeviation="2" result="b"/>
+            <feMerge>
+              <feMergeNode in="b"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+
+        <text class="name-stroke" x="240" y="91">Aastha</text>
+        <text class="name-fill" x="240" y="91">Aastha</text>
+      </svg>
+    </div>
+
+    <div class="subtitle">IN LOVE, ALWAYS</div>
+    <div class="bottom-note">MADE OF <span>♥</span> AND A LITTLE MAGIC</div>
+
+  </section>
+</main>
+
+<script>
+/* Ambient stars and floating particles */
+const canvas = document.querySelector('#universe');
+const ctx = canvas.getContext('2d');
+
+let width, height, dpr;
+let stars = [];
+let motes = [];
+
+function resize() {
+  dpr = Math.min(window.devicePixelRatio || 1, 2);
+  width = innerWidth;
+  height = innerHeight;
+
+  canvas.width = width * dpr;
+  canvas.height = height * dpr;
+  canvas.style.width = width + 'px';
+  canvas.style.height = height + 'px';
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  stars = Array.from({length: Math.min(180, Math.floor(width/5))}, () => ({
+    x: Math.random()*width,
+    y: Math.random()*height,
+    r: Math.random()*1.2+.2,
+    a: Math.random()*.5+.1,
+    phase: Math.random()*6.28
+  }));
+
+  motes = Array.from({length: 30}, () => ({
+    x: Math.random()*width,
+    y: Math.random()*height,
+    r: Math.random()*2+.5,
+    speed: Math.random()*.35+.12,
+    drift: (Math.random()-.5)*.25,
+    a: Math.random()*.45+.12
+  }));
+}
+
+function render(time) {
+  ctx.clearRect(0,0,width,height);
+
+  for (const s of stars) {
+    const alpha = s.a * (.55 + .45*Math.sin(time*.0008+s.phase));
+    ctx.beginPath();
+    ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,207,230,${alpha})`;
+    ctx.fill();
+  }
+
+  for (const p of motes) {
+    p.y -= p.speed;
+    p.x += p.drift;
+
+    if(p.y < -10) {
+      p.y = height+10;
+      p.x = Math.random()*width;
+    }
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = `rgba(255,132,186,${p.a})`;
+    ctx.shadowBlur = 12;
+    ctx.shadowColor = '#ff408f';
+    ctx.fill();
+    ctx.shadowBlur = 0;
+  }
+
+  requestAnimationFrame(render);
+}
+
+resize();
+requestAnimationFrame(render);
+addEventListener('resize',resize);
+</script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aastha ❤️ Jiyu</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #310923 0%, #150614 48%, #050208 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Georgia, serif;
+  color: white;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  perspective: 1000px;
+}
+
+.heart-stage {
+  position: relative;
+  width: 280px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 900px;
+}
+
+/* The tiny point */
+.core {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 12px #fff, 0 0 35px #ff2787;
+  animation: pointToHeart 2.8s ease-in-out forwards;
+  z-index: 2;
+}
+
+/* Heart grows out from the point */
+.heart-wrap {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.02) rotateY(0deg);
+  animation: heartAppear 2.4s cubic-bezier(.16,.8,.25,1) 1.4s forwards;
+  transform-style: preserve-3d;
+}
+
+.heart {
+  position: relative;
+  width: 145px;
+  height: 145px;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #ffb0d2 0%, #ff3987 35%, #c90050 70%, #79002d 100%);
+  border-radius: 20px 0 20px 0;
+  box-shadow:
+    inset -9px -8px 18px #61002288,
+    inset 6px 7px 16px #fff5,
+    0 0 25px #ff1b75,
+    0 0 65px #ff0b6890,
+    0 0 110px #fa126455;
+  animation: heartbeat 1.35s ease-in-out 3.7s infinite;
+}
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 145px;
+  height: 145px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb0d2 0%, #ff3987 35%, #c90050 70%, #79002d 100%);
+}
+
+.heart::before {
+  top: -72px;
+  left: 0;
+  box-shadow: inset 5px 7px 14px #fff5;
+}
+
+.heart::after {
+  top: 0;
+  left: 72px;
+  box-shadow: inset -8px -8px 16px #61002277;
+}
+
+/* Shine across the heart */
+.shine {
+  position: absolute;
+  width: 44px;
+  height: 95px;
+  top: -50px;
+  left: 12px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #ffffffaa, transparent);
+  filter: blur(5px);
+  transform: rotate(45deg);
+  opacity: .7;
+  z-index: 3;
+  animation: shineMove 3s ease-in-out infinite;
+}
+
+/* Floating sparkles */
+.sparkles {
+  position: absolute;
+  inset: -100px;
+  pointer-events: none;
+}
+
+.spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffd6e7;
+  box-shadow: 0 0 12px #ff58a1;
+  animation: sparkle 2.4s ease-in-out infinite alternate;
+}
+
+/* Names under the heart */
+.names {
+  margin-top: 10px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(35px);
+  animation: namesAppear 1.6s ease 3.5s forwards;
+}
+
+.names h1 {
+  font-size: clamp(27px, 7vw, 46px);
+  font-weight: normal;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  background: linear-gradient(90deg, #fff, #ff91c1, #fff0f7, #ff5b9e);
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: textGlow 4s linear infinite;
+  filter: drop-shadow(0 0 10px #ff3186aa);
+}
+
+.names h1 span {
+  display: inline-block;
+  color: #ff4f91;
+  -webkit-text-fill-color: #ff4f91;
+  animation: miniBeat 1s infinite;
+}
+
+.love {
+  margin-top: 15px;
+  font-family: Arial, sans-serif;
+  font-size: clamp(13px, 3vw, 17px);
+  letter-spacing: 8px;
+  color: #ffb6d6;
+  text-shadow: 0 0 15px #ff3186;
+  opacity: 0;
+  animation: loveAppear 1.5s ease 4.5s forwards;
+}
+
+.love::before,
+.love::after {
+  content: " ♥ ";
+  color: #ff3987;
+  letter-spacing: 2px;
+}
+
+.ring {
+  position: absolute;
+  width: 290px;
+  height: 100px;
+  border: 1px solid #ff70b55c;
+  border-radius: 50%;
+  transform: rotateX(65deg) rotateZ(-10deg);
+  opacity: 0;
+  animation: ringAppear 2s ease 2.8s forwards, ringRotate 8s linear 4.8s infinite;
+  box-shadow: 0 0 15px #ff318622;
+}
+
+@keyframes pointToHeart {
+  0% { transform: scale(0); opacity: 0; }
+  15% { transform: scale(2.5); opacity: 1; }
+  45% { transform: scale(1.2); }
+  100% { transform: scale(0); opacity: 0; }
+}
+
+@keyframes heartAppear {
+  0% { opacity: 0; transform: scale(.02) rotateY(0deg); }
+  45% { opacity: 1; transform: scale(.65) rotateY(90deg); }
+  75% { transform: scale(1.15) rotateY(180deg); }
+  100% { opacity: 1; transform: scale(1) rotateY(360deg); }
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: rotate(-45deg) scale(1); }
+  15% { transform: rotate(-45deg) scale(1.08); }
+  30% { transform: rotate(-45deg) scale(1); }
+  45% { transform: rotate(-45deg) scale(1.12); }
+  65% { transform: rotate(-45deg) scale(1); }
+}
+
+@keyframes shineMove {
+  0%, 100% { opacity: .2; }
+  50% { opacity: .8; }
+}
+
+@keyframes namesAppear {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes textGlow {
+  to { background-position: 250% center; }
+}
+
+@keyframes miniBeat {
+  50% { transform: scale(1.3); }
+}
+
+@keyframes loveAppear {
+  to { opacity: 1; }
+}
+
+@keyframes ringAppear {
+  to { opacity: 1; }
+}
+
+@keyframes ringRotate {
+  to { transform: rotateX(65deg) rotateZ(350deg); }
+}
+
+@keyframes sparkle {
+  from { opacity: .1; transform: scale(.4); }
+  to { opacity: 1; transform: scale(1.8); }
+}
+
+@media (max-width: 500px) {
+  .heart-stage {
+    transform: scale(.82);
+    margin-bottom: -20px;
+  }
+  .ring { width: 240px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart-wrap, .core, .names, .love, .ring {
+    animation-duration: .01ms;
+    animation-delay: 0s;
+    animation-iteration-count: 1;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+  <div class="heart-stage">
+    <div class="core"></div>
+
+    <div class="sparkles" id="sparkles"></div>
+
+    <div class="ring"></div>
+
+    <div class="heart-wrap">
+      <div class="heart">
+        <div class="shine"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="names">
+    <h1>Aastha <span>♥</span> Jiyu</h1>
+    <div class="love">IN LOVE</div>
+  </div>
+
+</div>
+
+<script>
+const sparkleBox = document.getElementById("sparkles");
+
+for (let i = 0; i < 35; i++) {
+  const s = document.createElement("span");
+  s.className = "spark";
+
+  s.style.left = Math.random() * 100 + "%";
+  s.style.top = Math.random() * 100 + "%";
+  s.style.animationDelay = Math.random() * 3 + "s";
+  s.style.animationDuration = (1.5 + Math.random() * 3) + "s";
+
+  sparkleBox.appendChild(s);
+}
+</script>
+</body>
+</html>
+ 

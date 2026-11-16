@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aastha ❤️</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:radial-gradient(ellipse,#23091c 0%,#0b0410 65%,#030207 100%);
+  font-family:Georgia,serif;
+}
+
+.scene{
+  width:100%;
+  text-align:center;
+  padding:20px;
+}
+
+svg{
+  width:min(88vw,440px);
+  height:auto;
+  overflow:visible;
+  display:block;
+  margin:auto;
+}
+
+/* Heart outline is drawn by a moving neon pen */
+.heart-line{
+  fill:none;
+  stroke:#ff438f;
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:1200;
+  stroke-dashoffset:1200;
+  filter:drop-shadow(0 0 5px #ff2384);
+  animation:drawHeart 3.5s ease-in-out forwards,
+            heartGlow 2s ease-in-out 3.5s infinite alternate;
+}
+
+.heart-fill{
+  fill:url(#pink);
+  opacity:0;
+  animation:fillHeart 1.5s ease 3s forwards;
+}
+
+/* Name: every letter is an SVG path */
+.name-line{
+  fill:none;
+  stroke:#ff91c4;
+  stroke-width:2.8;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-dasharray:var(--length);
+  stroke-dashoffset:var(--length);
+  filter:drop-shadow(0 0 4px #ff3b91);
+  animation:writeLetter 1.05s ease-in-out var(--delay) forwards;
+}
+
+.name-fill{
+  fill:#ff9ac9;
+  opacity:0;
+  filter:drop-shadow(0 0 9px #ff2787);
+  animation:letterGlow .8s ease var(--delay) forwards;
+}
+
+.caption{
+  margin-top:15px;
+  color:#ffbad9;
+  letter-spacing:6px;
+  font:11px Arial,sans-serif;
+  opacity:0;
+  animation:appear 1s ease 9.2s forwards;
+  text-shadow:0 0 12px #ff3989;
+}
+
+@keyframes drawHeart{
+  to{stroke-dashoffset:0}
+}
+@keyframes fillHeart{
+  to{opacity:.2}
+}
+@keyframes writeLetter{
+  to{stroke-dashoffset:0}
+}
+@keyframes letterGlow{
+  to{opacity:1}
+}
+@keyframes heartGlow{
+  from{stroke:#ff438f}
+  to{stroke:#ffd0e5}
+}
+@keyframes appear{
+  to{opacity:1}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .heart-line,.heart-fill,.name-line,.name-fill,.caption{
+    animation-duration:.01ms;
+    animation-delay:0s;
+    animation-iteration-count:1;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="scene">
+
+<svg viewBox="0 0 340 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0%" stop-color="#ffafd4"/>
+    <stop offset="55%" stop-color="#ff398b"/>
+    <stop offset="100%" stop-color="#a40050"/>
+  </linearGradient>
+</defs>
+
+<!-- HEART -->
+<path class="heart-fill"
+ d="M170 215
+    C145 188 45 127 45 72
+    C45 15 119 10 170 64
+    C221 10 295 15 295 72
+    C295 127 195 188 170 215Z"/>
+
+<path class="heart-line"
+ d="M170 215
+    C145 188 45 127 45 72
+    C45 15 119 10 170 64
+    C221 10 295 15 295 72
+    C295 127 195 188 170 215Z"/>
+
+<!-- AASTHA: handwritten-style connected strokes -->
+<g transform="translate(16 255)">
+
+  <!-- A -->
+  <path class="name-line" style="--length:65;--delay:3.8s"
+   d="M4 48 Q17 14 28 4 Q33 3 35 13 L48 48 M13 34 Q28 28 39 32"/>
+  <path class="name-fill" style="--delay:4.8s"
+   d="M4 48 Q17 14 28 4 Q33 3 35 13 L48 48
+      L43 48 L33 14 Q31 10 28 15 L9 48Z"/>
+
+  <!-- A -->
+  <path class="name-line" style="--length:65;--delay:4.8s"
+   d="M42 48 Q55 14 66 4 Q71 3 73 13 L86 48 M51 34 Q66 28 77 32"/>
+  <path class="name-fill" style="--delay:5.8s"
+   d="M42 48 Q55 14 66 4 Q71 3 73 13 L86 48
+      L81 48 L71 14 Q69 10 66 15 L47 48Z"/>
+
+  <!-- S -->
+  <path class="name-line" style="--length:55;--delay:5.8s"
+   d="M119 10 Q106 -1 95 11 Q84 23 104 29 Q126 35 114 46 Q105 55 91 44"/>
+  <path class="name-fill" style="--delay:6.8s"
+   d="M119 10 Q106 -1 95 11 Q84 23 104 29 Q126 35 114 46 Q105 55 91 44
+      Q105 62 119 46 Q133 30 106 24 Q92 21 100 12 Q108 5 119 10Z"/>
+
+  <!-- T -->
+  <path class="name-line" style="--length:45;--delay:6.8s"
+   d="M122 12 Q143 7 161 9 M143 9 Q135 26 137 47"/>
+  <path class="name-fill" style="--delay:7.8s"
+   d="M122 12 Q143 7 161 9 L161 13 L145 13 L140 47 L135 47 L141 13 L122 16Z"/>
+
+  <!-- H -->
+  <path class="name-line" style="--length:55;--delay:7.8s"
+   d="M166 5 Q158 25 157 47 M164 30 Q177 22 187 28 Q191 32 183 47 M187 28 L193 8"/>
+  <path class="name-fill" style="--delay:8.8s"
+   d="M166 5 L170 6 L161 47 L156 47Z
+      M164 30 Q177 22 187 28 Q191 32 183 47 L179 47
+      Q187 32 183 30 Q176 26 164 35Z
+      M187 28 L193 8 L197 9 L188 31Z"/>
+
+</g>
+
+<!-- Heart-shaped dot -->
+<path d="M170 346
+ C164 340 153 332 153 326
+ C153 317 164 316 170 325
+ C176 316 187 317 187 326
+ C187 332 176 340 170 346Z"
+ fill="#ff438f" opacity="0">
+ <animate attributeName="opacity" from="0" to="1"
+  begin="9s" dur=".8s" fill="freeze"/>
+</path>
+
+</svg>
+
+<div class="caption">MADE WITH LOVE ♥</div>
+</div>
+</body>
+</html>
